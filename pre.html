@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Explorer - Presentasi UMAR ABDUL AZIZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #1e1b4b 100%);
+            min-height: 100vh;
+        }
+        
+        .slide {
+            display: none;
+            min-height: 100vh;
+            padding: 1.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .nav-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #eab308);
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-nav {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: #f59e0b;
+            box-shadow: 0 0 10px #f59e0b;
+        }
+        
+        .solar-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .solar-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+        
+        /* Flowchart Styles */
+        .flowchart-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+            position: relative;
+            min-width: 80px;
+        }
+        
+        .flowchart-arrow {
+            color: #f59e0b;
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .process-box {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        
+        .decision-box {
+            background: linear-gradient(135deg, #10b981, #059669);
+            margin: 1rem;
+        }
+        
+        .terminal-box {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 50px;
+        }
+        
+        /* Compact Layout */
+        .compact-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .slide {
+            padding: 1rem;
+        }
+        
+        .glass-card {
+            padding: 1rem;
+        }
+        
+        .text-4xl { font-size: 2rem; }
+        .text-3xl { font-size: 1.75rem; }
+        .text-xl { font-size: 1.125rem; }
+        .text-lg { font-size: 1rem; }
+        
+        @media (max-width: 768px) {
+            .compact-container { max-width: 100%; }
+            .text-4xl { font-size: 1.5rem; }
+            .text-3xl { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="nav-progress" id="progressBar"></div>
+    
+    <!-- Slide Navigation -->
+    <div class="slide-nav">
+        <div class="nav-dot active" onclick="goToSlide(0)"></div>
+        <div class="nav-dot" onclick="goToSlide(1)"></div>
+        <div class="nav-dot" onclick="goToSlide(2)"></div>
+        <div class="nav-dot" onclick="goToSlide(3)"></div>
+        <div class="nav-dot" onclick="goToSlide(4)"></div>
+        <div class="nav-dot" onclick="goToSlide(5)"></div>
+    </div>
+    
+    <!-- Slide 1: Cover -->
+    <div class="slide active" id="slide0">
+        <div class="compact-container">
+            <div class="glass-card p-8 text-center">
+                <div class="text-6xl mb-6">🌟</div>
+                <h1 class="text-4xl font-bold text-white mb-4">
+                    SOLAR EXPLORER
+                </h1>
+                <p class="text-xl text-gray-200 mb-6">
+                    Aplikasi Eksplorasi Tata Surya Interaktif
+                </p>
+                
+                <div class="glass-card p-6 mb-6">
+                    <div class="text-center">
+                        <h3 class="text-lg font-semibold text-white mb-2">
+                            <i class="fas fa-user text-yellow-400 mr-2"></i>
+                            Dibuat oleh:
+                        </h3>
+                        <p class="text-gray-200 font-medium text-xl">UMAR ABDUL AZIZ</p>
+                    </div>
+                </div>
+                
+                <button class="solar-btn" onclick="nextSlide()">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Mulai Presentasi
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 2: Deskripsi Aplikasi -->
+    <div class="slide" id="slide1">
+        <div class="compact-container">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-white mb-4">
+                    <i class="fas fa-info-circle text-yellow-400 mr-3"></i>
+                    Tentang Solar Explorer
+                </h2>
+            </div>
+            
+            <div class="glass-card p-6 mb-6">
+                <h3 class="text-xl font-semibold text-white mb-4">Deskripsi Aplikasi</h3>
+                <p class="text-gray-200 leading-relaxed mb-4">
+                    Solar Explorer adalah aplikasi web edukatif yang memungkinkan pengguna untuk menjelajahi 
+                    tata surya secara interaktif. Aplikasi ini menampilkan informasi detail tentang planet-planet, 
+                    simulasi orbit, dan fakta-fakta menarik tentang alam semesta.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card p-6">
+                    <h4 class="text-lg font-semibold text-white mb-3">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>
+                        Fitur Utama
+                    </h4>
+                    <ul class="space-y-2 text-gray-200">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            Visualisasi 3D planet
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            Simulasi orbit real-time
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            Database fakta astronomi
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            Interface yang user-friendly
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <h4 class="text-lg font-semibold text-white mb-3">
+                        <i class="fas fa-users text-blue-400 mr-2"></i>
+                        Target Pengguna
+                    </h4>
+                    <ul class="space-y-2 text-gray-200">
+                        <li class="flex items-center">
+                            <i class="fas fa-graduation-cap text-blue-400 mr-2"></i>
+                            Pelajar dan mahasiswa
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-chalkboard-teacher text-blue-400 mr-2"></i>
+                            Guru dan pendidik
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-heart text-blue-400 mr-2"></i>
+                            Pecinta astronomi
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-child text-blue-400 mr-2"></i>
+                            Masyarakat umum
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 3: Hak Akses User -->
+    <div class="slide" id="slide2">
+        <div class="compact-container">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-white mb-4">
+                    <i class="fas fa-user-shield text-yellow-400 mr-3"></i>
+                    Hak Akses User
+                </h2>
+            </div>
+            
+            <div class="glass-card p-6 mb-6">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-yellow-400 rounded-full mb-4">
+                        <i class="fas fa-user text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white">Level Akses: USER</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-green-400 mb-3">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Yang Dapat Dilakukan
+                        </h4>
+                        <ul class="space-y-2 text-gray-200">
+                            <li class="flex items-start">
+                                <i class="fas fa-eye text-green-400 mr-2 mt-1"></i>
+                                <span>Melihat semua planet dan informasinya</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mouse-pointer text-green-400 mr-2 mt-1"></i>
+                                <span>Berinteraksi dengan simulasi 3D</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-play text-green-400 mr-2 mt-1"></i>
+                                <span>Menjalankan animasi orbit</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-search text-green-400 mr-2 mt-1"></i>
+                                <span>Mencari informasi planet tertentu</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bookmark text-green-400 mr-2 mt-1"></i>
+                                <span>Menyimpan planet favorit</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold text-red-400 mb-3">
+                            <i class="fas fa-times-circle mr-2"></i>
+                            Keterbatasan Akses
+                        </h4>
+                        <ul class="space-y-2 text-gray-200">
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-red-400 mr-2 mt-1"></i>
+                                <span>Tidak dapat mengedit data planet</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-red-400 mr-2 mt-1"></i>
+                                <span>Tidak dapat menambah konten baru</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-red-400 mr-2 mt-1"></i>
+                                <span>Tidak dapat mengakses panel admin</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-red-400 mr-2 mt-1"></i>
+                                <span>Tidak dapat mengubah pengaturan sistem</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card p-4 text-center">
+                <p class="text-gray-200">
+                    <i class="fas fa-info-circle text-blue-400 mr-2"></i>
+                    Akses user memberikan pengalaman eksplorasi yang lengkap namun aman
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 4: Alur Deskriptif -->
+    <div class="slide" id="slide3">
+        <div class="compact-container">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-white mb-4">
+                    <i class="fas fa-route text-yellow-400 mr-3"></i>
+                    Alur Deskriptif Aplikasi
+                </h2>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-card p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Halaman Utama</h3>
+                            <p class="text-gray-200">User membuka aplikasi dan melihat tampilan tata surya dengan semua planet yang berputar mengelilingi matahari.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Pemilihan Planet</h3>
+                            <p class="text-gray-200">User dapat mengklik planet yang ingin dijelajahi. Setiap planet memiliki warna dan ukuran yang berbeda sesuai karakteristiknya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-green-400 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Detail Planet</h3>
+                            <p class="text-gray-200">Setelah memilih planet, user akan melihat informasi lengkap seperti jarak dari matahari, diameter, massa, dan fakta menarik lainnya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-purple-400 rounded-full flex items-center justify-center text-white font-bold">4</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Interaksi 3D</h3>
+                            <p class="text-gray-200">User dapat memutar, memperbesar, dan memperkecil tampilan planet untuk melihat detail permukaan dan karakteristik uniknya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-red-400 rounded-full flex items-center justify-center text-white font-bold">5</div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Kembali ke Tata Surya</h3>
+                            <p class="text-gray-200">User dapat kembali ke tampilan tata surya untuk menjelajahi planet lain atau melihat simulasi orbit secara keseluruhan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 5: Flowchart -->
+    <div class="slide" id="slide4">
+        <div class="compact-container">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-white mb-4">
+                    <i class="fas fa-sitemap text-yellow-400 mr-3"></i>
+                    Flowchart Aplikasi
+                </h2>
+            </div>
+            
+            <div class="flex flex-col items-center space-y-3">
+                <!-- Start -->
+                <div class="flowchart-box terminal-box text-sm">
+                    <div class="text-white font-semibold">
+                        <i class="fas fa-play mr-1"></i>
+                        MULAI
+                    </div>
+                </div>
+                
+                <div class="flowchart-arrow text-sm">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <!-- Login Page -->
+                <div class="flowchart-box process-box text-sm">
+                    <div class="text-white font-semibold">
+                        <i class="fas fa-sign-in-alt mr-1"></i>
+                        Halaman Login<br>
+                        <small class="text-gray-200 text-xs">Input Username & Password</small>
+                    </div>
+                </div>
+                
+                <div class="flowchart-arrow text-sm">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <!-- Login Validation -->
+                <div class="flowchart-box decision-box text-xs">
+                    <div class="text-white font-semibold">
+                        Login<br>Valid?
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-8 text-sm">
+                    <div class="text-center">
+                        <div class="text-red-400 font-semibold mb-1 text-xs">TIDAK</div>
+                        <div class="flowchart-arrow text-xs">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        
+                        <!-- Error Message -->
+                        <div class="flowchart-box terminal-box mt-1 text-xs bg-red-500">
+                            <div class="text-white font-semibold">
+                                <i class="fas fa-exclamation-triangle mr-1"></i>
+                                Error Login<br>
+                                <small class="text-gray-200" style="font-size: 10px;">Coba Lagi</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-green-400 font-semibold mb-1 text-xs">YA</div>
+                        <div class="flowchart-arrow text-xs">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <!-- Dashboard -->
+                        <div class="flowchart-box process-box mt-1 text-xs">
+                            <div class="text-white font-semibold">
+                                <i class="fas fa-home mr-1"></i>
+                                Dashboard<br>
+                                <small class="text-gray-200" style="font-size: 10px;">Tata Surya 3D</small>
+                            </div>
+                        </div>
+                        
+                        <div class="flowchart-arrow text-xs mt-2">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <!-- Select Planet Decision -->
+                        <div class="flowchart-box decision-box mt-2 text-xs">
+                            <div class="text-white font-semibold">
+                                Pilih<br>Planet?
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 mt-2">
+                            <div class="text-center">
+                                <div class="text-green-400 font-semibold mb-1 text-xs">YA</div>
+                                <div class="flowchart-arrow text-xs">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                
+                                <!-- Planet Details -->
+                                <div class="flowchart-box process-box mt-1 text-xs">
+                                    <div class="text-white font-semibold">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        Detail Planet<br>
+                                        <small class="text-gray-200" style="font-size: 10px;">Info & 3D</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="flowchart-arrow text-xs mt-1">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                
+                                <!-- Back Decision -->
+                                <div class="flowchart-box decision-box mt-1 text-xs">
+                                    <div class="text-white font-semibold">
+                                        Kembali?
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="text-blue-400 font-semibold mb-1 text-xs">TIDAK</div>
+                                <div class="flowchart-arrow text-xs">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                
+                                <!-- Continue Exploring -->
+                                <div class="flowchart-box process-box mt-1 text-xs">
+                                    <div class="text-white font-semibold">
+                                        <i class="fas fa-eye mr-1"></i>
+                                        Eksplorasi<br>
+                                        <small class="text-gray-200" style="font-size: 10px;">Orbit</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flowchart-arrow text-xs mt-2">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <!-- Logout Decision -->
+                        <div class="flowchart-box decision-box mt-2 text-xs">
+                            <div class="text-white font-semibold">
+                                Logout?
+                            </div>
+                        </div>
+                        
+                        <div class="flowchart-arrow text-xs mt-2">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <!-- End -->
+                        <div class="flowchart-box terminal-box mt-2 text-sm">
+                            <div class="text-white font-semibold">
+                                <i class="fas fa-stop mr-1"></i>
+                                SELESAI
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card p-4 mt-6 text-center">
+                <p class="text-gray-200 text-sm">
+                    <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+                    Flowchart menunjukkan alur navigasi sederhana dengan fokus pada eksplorasi interaktif
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 6: Penutup -->
+    <div class="slide" id="slide5">
+        <div class="compact-container">
+            <div class="glass-card p-8 text-center">
+                <div class="text-6xl mb-6">🚀</div>
+                <h1 class="text-4xl font-bold text-white mb-4">
+                    TERIMA KASIH
+                </h1>
+                <p class="text-xl text-gray-200 mb-6">
+                    Presentasi Solar Explorer telah selesai
+                </p>
+                
+                <div class="glass-card p-6 mb-6">
+                    <div class="text-center mb-4">
+                        <h3 class="text-lg font-semibold text-white mb-4">
+                            <i class="fas fa-user-graduate text-yellow-400 mr-2"></i>
+                            Dipresentasikan oleh:
+                        </h3>
+                        <p class="text-gray-200 font-medium text-2xl mb-2">UMAR ABDUL AZIZ</p>
+                        <p class="text-gray-300 text-sm">Developer Solar Explorer</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="glass-card p-4">
+                        <h4 class="text-lg font-semibold text-white mb-3">
+                            <i class="fas fa-star text-yellow-400 mr-2"></i>
+                            Kesimpulan
+                        </h4>
+                        <ul class="space-y-2 text-gray-200 text-sm">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-2"></i>
+                                Aplikasi edukatif interaktif
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-2"></i>
+                                User-friendly interface
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-2"></i>
+                                Visualisasi 3D yang menarik
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass-card p-4">
+                        <h4 class="text-lg font-semibold text-white mb-3">
+                            <i class="fas fa-rocket text-blue-400 mr-2"></i>
+                            Pengembangan Selanjutnya
+                        </h4>
+                        <ul class="space-y-2 text-gray-200 text-sm">
+                            <li class="flex items-center">
+                                <i class="fas fa-plus text-blue-400 mr-2"></i>
+                                Fitur AR/VR
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-plus text-blue-400 mr-2"></i>
+                                Quiz interaktif
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-plus text-blue-400 mr-2"></i>
+                                Mode multiplayer
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-4 mb-6">
+                    <p class="text-gray-200 text-sm">
+                        <i class="fas fa-quote-left text-yellow-400 mr-2"></i>
+                        "Menjelajahi alam semesta dimulai dari rasa ingin tahu yang tak terbatas"
+                        <i class="fas fa-quote-right text-yellow-400 ml-2"></i>
+                    </p>
+                </div>
+                
+                <button class="solar-btn" onclick="goToSlide(0)">
+                    <i class="fas fa-redo mr-2"></i>
+                    Mulai Ulang Presentasi
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlide();
+        }
+        
+        function updateSlide() {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Show current slide
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+            
+            // Update navigation dots
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key >= '1' && e.key <= '5') {
+                e.preventDefault();
+                goToSlide(parseInt(e.key) - 1);
+            }
+        });
+        
+        // Mouse wheel navigation
+        let wheelTimeout;
+        document.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            
+            if (wheelTimeout) return;
+            
+            wheelTimeout = setTimeout(() => {
+                wheelTimeout = null;
+            }, 600);
+            
+            if (e.deltaY > 0) {
+                nextSlide();
+            } else {
+                previousSlide();
+            }
+        }, { passive: false });
+        
+        // Touch navigation for mobile
+        let touchStartY = 0;
+        let touchStartX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        document.addEventListener('touchend', function(e) {
+            const touchEndY = e.changedTouches[0].clientY;
+            const touchEndX = e.changedTouches[0].clientX;
+            const diffY = touchStartY - touchEndY;
+            const diffX = touchStartX - touchEndX;
+            
+            if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+                if (diffY > 0) {
+                    nextSlide();
+                } else {
+                    previousSlide();
+                }
+            } else if (Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextSlide();
+                } else {
+                    previousSlide();
+                }
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9715e45c673b6494',t:'MTc1NTU2NzA5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
